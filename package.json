@@ -1,0 +1,22 @@
+{
+  "name": "signage-v2",
+  "version": "0.0.1",
+  "description": "digital signage application",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node --env-file=.env --watch src/app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "zayarlwin",
+  "license": "GPL-2.0-only",
+  "type": "module",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^11.10.0",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2"
+  }
+}
