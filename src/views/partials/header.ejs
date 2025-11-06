@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= title || 'Signage' %></title>
+    <link rel="stylesheet" href="/css/dashboard.css" />
+  </head>
+  <body>
+    <nav class="app-nav">
+
+      <!-- FAR LEFT: Home / Dashboard Link Group -->
+      <div class="app-nav-group">
+        <a href="/" class="home-link">Home</a>
+
+        <% if (typeof user !== 'undefined' && user) { %>
+          <!-- Conditional Dashboard link -->
+          <a href="/api/dashboard" class="nav-link">Dashboard</a>
+        <% } %>
+
+        <% if (typeof access_level !== 'undefined' && access_level === 'admin') { %>
+          <a href="/api/users" class="nav-link">User Management</a>
+        <% } %>
+      </div>
+
+      <!-- FAR RIGHT: User Account Group -->
+      <div class="group">
+        <% 
+          // Check if the 'user' object exists and is truthy
+          if (typeof user !== 'undefined' && user) { 
+        %>
+          <!-- Display Username as a status indicator -->
+          <span class="username">
+            <%= user %>
+          </span>
+          <a href="/api/logout" class="btn logout">
+            Logout
+          </a>
+        <% } else { %>
+          <a href="/api/login" class="btn login">
+            Login
+          </a>
+        <% } %>
+      </div>
+
+    </nav>
+    <main>

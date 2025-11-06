@@ -1,0 +1,54 @@
+
+
+.app-nav {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px 24px;
+	background-color: #212529;
+	color: #ffffff;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.app-nav .app-nav-group {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+.app-nav .home-link {
+	color: #f8f9fa;
+	text-decoration: none;
+	font-size: 1.1rem;
+	font-weight: 600;
+}
+
+.app-nav .nav-link {
+	color: #ced4da;
+	text-decoration: none;
+	font-size: 1rem;
+}
+
+.app-nav .username {
+	font-weight: 500;
+	color: #ffc107;
+	font-size: 1rem;
+}
+
+.app-nav .btn {
+	text-decoration: none;
+	padding: 6px 12px;
+	border-radius: 4px;
+	transition: background 0.2s;
+}
+
+.app-nav .btn.logout {
+	color: #adb5bd;
+	border: 1px solid #adb5bd;
+}
+
+.app-nav .btn.login {
+	color: #20c997;
+	border: 1px solid #20c997;
+}
+

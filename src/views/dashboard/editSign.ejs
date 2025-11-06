@@ -1,0 +1,27 @@
+<%- include('../partials/header', { title: 'Edit Sign' }) %>
+
+<h1>Edit Sign</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<form method="post" action="/admin/edit/<%= sign.id %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div><label>Title <input name="title" value="<%= sign.title %>" required></label></div>
+  <div>
+    <label>Type
+      <select name="type">
+        <option value="text" <%= sign.type === 'text' ? 'selected' : '' %>>Text</option>
+        <option value="image" <%= sign.type === 'image' ? 'selected' : '' %>>Image</option>
+        <option value="video" <%= sign.type === 'video' ? 'selected' : '' %>>Video</option>
+      </select>
+    </label>
+  </div>
+  <div><label>Text content <textarea name="content"><%= sign.content || '' %></textarea></label></div>
+  <div>
+    <% if (sign.media_path) { %>
+      <p>Current media: <img src="<%= sign.media_path %>" style="max-width:160px" /></p>
+    <% } %>
+    <label>Replace media <input type="file" name="media"></label>
+  </div>
+  <div><button type="submit">Save</button></div>
+</form>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,74 @@
+<%- include('../partials/header', { title: 'User Management' }) %>
+
+<h1>User Management</h1>
+
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+
+<p><a href="/api/users/new" class="button">Add New User</a></p>
+
+<table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+  <thead>
+    <tr style="background-color: #f3f4f6;">
+      <th style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: left;">Username</th>
+      <th style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: left;">Access Level</th>
+      <th style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: left;">Created On</th>
+      <th style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: left;">Created By</th>
+      <th style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: left;">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% // Mocking a 'users' array for the template %>
+    <% if (typeof users !== 'undefined' && users.length > 0) { %>
+      <% users.forEach(function(u){ %>
+        <tr>
+          <td style="padding: 0.75rem; border: 1px solid #e5e7eb;"><%= u.username %></td>
+          <td style="padding: 0.75rem; border: 1px solid #e5e7eb;"><%= u.access_level %></td>
+          <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">
+            <% 
+                // 1. Convert Unix timestamp (seconds) to milliseconds
+                const timestampMs = u.created_at * 1000; 
+                
+                // 2. Create a Date object
+                const date = new Date(timestampMs); 
+                
+                // 3. Format the date (e.g., "M/D/YYYY, H:MM:SS AM")
+                const formattedDate = date.toLocaleString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                }); 
+            %>
+            <%= formattedDate %>
+          </td>
+          <td style="padding: 0.75rem; border: 1px solid #e5e7eb;"><%= u.created_by %></td>
+          <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">
+            <a href="/api/users/edit/<%= u.id %>">Edit</a>
+            <form class="confirm-delete" data-confirm="Delete user <%= u.username %>?" method="post" action="/api/users/delete/<%= u.id %>" style="display:inline; margin-left: 10px;">
+              
+              <button type="submit" style="color: red; background: none; border: none; cursor: pointer; text-decoration: underline;">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+       <tr>
+          <td colspan="3" style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: center; color: #6b7280;">No users found. (Please implement backend logic for the 'users' array)</td>
+       </tr>
+    <% } %>
+  </tbody>
+</table>
+
+<script>
+  // Attach confirm handlers to any form with .confirm-delete
+  document.querySelectorAll('.confirm-delete').forEach(function(f){
+    f.addEventListener('submit', function(e){
+      var msg = f.getAttribute('data-confirm') || 'Are you sure?';
+      if (!confirm(msg)) e.preventDefault();
+    });
+  });
+</script>
+
+<%- include('../partials/footer') %>
