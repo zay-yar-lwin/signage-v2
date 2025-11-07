@@ -11,14 +11,9 @@
 
       <!-- FAR LEFT: Home / Dashboard Link Group -->
       <div class="app-nav-group">
-        <a href="/" class="home-link">Home</a>
+        <a href="/api/signs" class="nav-link">Dashboard</a>
 
-        <% if (typeof user !== 'undefined' && user) { %>
-          <!-- Conditional Dashboard link -->
-          <a href="/api/dashboard" class="nav-link">Dashboard</a>
-        <% } %>
-
-        <% if (typeof access_level !== 'undefined' && access_level === 'admin') { %>
+        <% if (typeof user.access_level !== 'undefined' && user.access_level === 'admin') { %>
           <a href="/api/users" class="nav-link">User Management</a>
         <% } %>
       </div>
@@ -31,7 +26,7 @@
         %>
           <!-- Display Username as a status indicator -->
           <span class="username">
-            <%= user %>
+            <%= user.username %>
           </span>
           <a href="/api/logout" class="btn logout">
             Logout

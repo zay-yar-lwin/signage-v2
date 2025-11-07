@@ -1,8 +1,22 @@
-import { getAllUsers, createUser, findByUsername, findById, deleteUser, editUser } from '../models/user.js';
+import {
+  listUsers as serviceListUsers,
+  createUser as serviceCreateUser,
+  getUserById as serviceGetUserById,
+  updateUser as serviceUpdateUser,
+  deleteUser as serviceDeleteUser
+} from '../services/userService.js';
+
+import { errMsg as friendlyMessage } from '../shared/error.js';
 
 export function listUsers(req, res) {
-  const users = getAllUsers();
-  res.render('dashboard/users', { users, error: null, title: 'User Management' });
+  try {
+    const users = serviceListUsers();
+    console.log(req.user);
+    res.render('dashboard/users', { users, user: req.user, error: null, title: 'User Management' });
+  } catch (err) {
+    console.error('Error listing users:', err);
+    res.render('dashboard/users', { users: [],user: req.user, error: 'Unable to load users.', title: 'User Management' });
+  }
 }
 
 export function showCreateUser(req, res) {
@@ -11,40 +25,52 @@ export function showCreateUser(req, res) {
 
 export function handleCreateUser(req, res) {
   const { username, password, access_level } = req.body;
-  if (!username || !password || !access_level) return res.render('dashboard/createUser', { error: 'All fields are required.' });
-  if (findByUsername(username)) return res.render('dashboard/createUser', { error: 'Username already taken.' });
   try {
-    createUser(username, password, access_level, req.user.username);
+    const created = serviceCreateUser({ username, password, access_level, createdBy: req.user && req.user.username });
     return res.redirect('/api/users');
   } catch (err) {
-    return res.render('dashboard/createUser', { error: 'Error creating user. Please try again.' });
+    const msg = friendlyMessage(err) || 'Error creating user. Please try again.';
+    return res.render('dashboard/createUser', { error: msg });
   }
 }
 
 export function handleDeleteUser(req, res) {
   const id = req.params.id;
-  if (String(req.user && req.user.id) === String(id)) {
-    return res.render('dashboard/users', { users: getAllUsers(), error: 'You cannot delete your own account.' });
+  try {
+    serviceDeleteUser({ id, actorId: req.user && req.user.id });
+    return res.redirect('/api/users');
+  } catch (err) {
+    const users = serviceListUsers();
+    const msg = friendlyMessage(err) || 'Error deleting user.';
+    return res.render('dashboard/users', { users, user: req.user ,error: msg, title: 'User Management' });
   }
-  deleteUser(id);
-  return res.redirect('/api/users');
 }
 
 export function showEditUser(req, res) {
-    const user = findById(req.params.id);
+  try {
+    const user = serviceGetUserById(req.params.id);
+
     if (!user) {
-      return res.render('dashboard/editUser', { user: null, error: 'User not found.' });
+      return res.render('dashboard/editUser', { user: null, error: 'User not found.' , success: null});
     }
-    return res.render('dashboard/editUser', { user, error: null });
+    return res.render('dashboard/editUser', { user, error: null , success: null});
+  } catch (err) {
+    console.error('Error fetching user for edit:', err);
+    return res.render('dashboard/editUser', { user: null, error: 'Error loading user.', success: null });
+  }
 }
 
 export function handleEditUser(req, res) {
   const id = req.params.id;
   const { username, password, access_level } = req.body;
   try {
-    editUser(id, username, password, access_level);
+    serviceUpdateUser({ id, newUsername: username, newPassword: password, newAccessLevel: access_level, actorId: req.user && req.user.id });
     return res.redirect('/api/users');
   } catch (err) {
-    return res.render('dashboard/editUser', { user: null, error: 'Error updating user. Please try again.' });
+    const msg = friendlyMessage(err) || 'Error updating user. Please try again.';
+    // Try to load user to repopulate form, otherwise pass null
+    let user = null;
+    try { user = serviceGetUserById(id); } catch (e) { /* ignore */ }
+    return res.render('dashboard/editUser', { user, error: msg });
   }
 }

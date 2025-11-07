@@ -2,8 +2,7 @@
 
 <h1>Edit Sign</h1>
 <% if (error) { %><p style="color:red"><%= error %></p><% } %>
-<form method="post" action="/admin/edit/<%= sign.id %>" enctype="multipart/form-data">
-  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+<form method="post" action="/api/signs/edit/<%= sign.id %>" enctype="multipart/form-data">
   <div><label>Title <input name="title" value="<%= sign.title %>" required></label></div>
   <div>
     <label>Type

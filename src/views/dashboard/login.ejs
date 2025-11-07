@@ -1,0 +1,12 @@
+<%- include('../partials/header', { title: 'Login' }) %>
+
+<h1>Login</h1>
+<% if (error) { %><p style="color:red"><%= error %></p><% } %>
+<form method="post" action="/api/login">
+  <div><label>Username <input name="username" required></label></div>
+  <div><label>Password <input name="password" type="password" required></label></div>
+  <div><button type="submit">Login</button></div>
+</form>
+
+
+<%- include('../partials/footer') %>

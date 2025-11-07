@@ -1,10 +1,9 @@
 <%- include('../partials/header', { title: 'Dashboard' }) %>
 
-<h1>Dashboard</h1>
-<p>Welcome, <%= user %></p>
+<h1>Signs</h1>
+<p>Welcome, <%= user.username %></p>
 <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
-  <p><a href="/api/new" style="padding: 8px 15px; background-color: #10b981; color: white; border-radius: 5px; text-decoration: none;">Create new sign</a></p>
-  <p><a href="/api/users" style="padding: 8px 15px; background-color: #3b82f6; color: white; border-radius: 5px; text-decoration: none;">Manage Users</a></p>
+  <p><a href="/api/signs/new" style="padding: 8px 15px; background-color: #10b981; color: white; border-radius: 5px; text-decoration: none;">Create new sign</a></p>
 </div>
 
 <h2>Current Signs</h2>

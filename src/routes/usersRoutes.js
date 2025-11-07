@@ -1,12 +1,12 @@
 import express from 'express';
-import ensureAuthenticated from '../middleware/auth.js';
-import ensureAdmin from '../middleware/roles.js';
-import { listUsers, showCreateUser, handleCreateUser, showEditUser, handleEditUser, handleDeleteUser } from '../controllers/usersController.js';
+import isAuthenticated from '../middleware/auth.js';
+import {isAdmin} from '../middleware/accessLevel.js';
+import { listUsers, showCreateUser, handleCreateUser, showEditUser, handleEditUser, handleDeleteUser } from '../controllers/userController.js';
 
 const router = express.Router();
 
-router.use(ensureAuthenticated);
-router.use(ensureAdmin);
+router.use(isAuthenticated);
+router.use(isAdmin);
 
 //Admin access level required
 // List users
