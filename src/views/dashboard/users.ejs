@@ -6,14 +6,14 @@
 
 <p><a href="/api/users/new" class="button">Add New User</a></p>
 
-<table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+<table class="user-table">
   <thead>
-    <tr style="background-color: #f3f4f6;">
-      <th style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: left;">Username</th>
-      <th style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: left;">Access Level</th>
-      <th style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: left;">Created On</th>
-      <th style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: left;">Created By</th>
-      <th style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: left;">Actions</th>
+    <tr>
+      <th>Username</th>
+      <th>Access Level</th>
+      <th>Created On</th>
+      <th>Created By</th>
+      <th>Actions</th>
     </tr>
   </thead>
   <tbody>
@@ -21,9 +21,9 @@
     <% if (typeof users !== 'undefined' && users.length > 0) { %>
       <% users.forEach(function(u){ %>
         <tr>
-          <td style="padding: 0.75rem; border: 1px solid #e5e7eb;"><%= u.username %></td>
-          <td style="padding: 0.75rem; border: 1px solid #e5e7eb;"><%= u.access_level %></td>
-          <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">
+          <td><%= u.username %></td>
+          <td><%= u.access_level %></td>
+          <td>
             <%
             const dateString = u.created_at;
             const created_date = dateString.slice(0, 10);
@@ -31,7 +31,7 @@
             %>
             <%= created_date %>
           </td>
-          <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">
+          <td>
             <%
             const creator = u.created_by;
             let creatorName;
@@ -43,31 +43,26 @@
             %>
             <%= creatorName %>
           </td>
-          <td style="padding: 0.75rem; border: 1px solid #e5e7eb;">
-            <a href="/api/users/edit/<%= u.id %>">Edit</a>
-            <form class="confirm-delete" data-confirm="Delete user <%= u.username %>?" method="post" action="/api/users/delete/<%= u.id %>" style="display:inline; margin-left: 10px;">
+          <td>
+            <a href="/api/users/edit/<%= u.id %>" class="button">Edit</a>
+            <form class="confirm-delete" data-confirm="Delete user <%= u.username %>?" method="post" action="/api/users/delete/<%= u.id %>">
               
-              <button type="submit" style="color: red; background: none; border: none; cursor: pointer; text-decoration: underline;">Delete</button>
+              <button type="submit">Delete</button>
             </form>
           </td>
         </tr>
       <% }) %>
     <% } else { %>
        <tr>
-          <td colspan="3" style="padding: 0.75rem; border: 1px solid #e5e7eb; text-align: center; color: #6b7280;">No users found. (Please implement backend logic for the 'users' array)</td>
+          <td colspan="3">No users found.</td>
        </tr>
     <% } %>
   </tbody>
 </table>
 
-<script>
-  // Attach confirm handlers to any form with .confirm-delete
-  document.querySelectorAll('.confirm-delete').forEach(function(f){
-    f.addEventListener('submit', function(e){
-      var msg = f.getAttribute('data-confirm') || 'Are you sure?';
-      if (!confirm(msg)) e.preventDefault();
-    });
-  });
-</script>
+
+
+
+    <script src="/scripts/toggleModalDialog.js"> </script>
 
 <%- include('../partials/footer') %>

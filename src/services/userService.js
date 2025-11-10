@@ -53,7 +53,11 @@ function _countAdmins() {
 
 export function updateUser({ id, newUsername, newPassword, newAccessLevel, actorId = null }) {
   const user = userModel.findById(id);
+  const actor = userModel.findById(actorId);
+
   if (!user) throw new NotFoundError('User not found');
+
+  console.log(user);
 
   // If changing username, make sure it's not taken by another user
   if (newUsername && newUsername !== user.username) {
@@ -72,7 +76,7 @@ export function updateUser({ id, newUsername, newPassword, newAccessLevel, actor
   }
 
   // Delegate update (model will hash password if provided)
-  const changes = userModel.editUser(id, newUsername, newPassword, newAccessLevel, actorId);
+  const changes = userModel.editUser(id, newUsername, newPassword, newAccessLevel, actor && actor.username);
   if (!changes) throw new ServiceError('No changes applied');
   const updated = userModel.findById(id);
   return sanitizeUser(updated);

@@ -20,7 +20,7 @@ export function listUsers(req, res) {
 }
 
 export function showCreateUser(req, res) {
-  res.render('dashboard/createUser', { error: null });
+  res.render('dashboard/createUser', { user: req.user, error: null });
 }
 
 export function handleCreateUser(req, res) {
@@ -30,7 +30,7 @@ export function handleCreateUser(req, res) {
     return res.redirect('/api/users');
   } catch (err) {
     const msg = friendlyMessage(err) || 'Error creating user. Please try again.';
-    return res.render('dashboard/createUser', { error: msg });
+    return res.render('dashboard/createUser', {user: req.user, error: msg });
   }
 }
 
@@ -71,6 +71,6 @@ export function handleEditUser(req, res) {
     // Try to load user to repopulate form, otherwise pass null
     let user = null;
     try { user = serviceGetUserById(id); } catch (e) { /* ignore */ }
-    return res.render('dashboard/editUser', { user, error: msg });
+    return res.render('dashboard/editUser', { user, error: msg , success: false});
   }
 }

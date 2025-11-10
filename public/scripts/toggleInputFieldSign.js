@@ -1,37 +1,42 @@
-// 1. Get references to the key elements
-  const contentTypeSelect = document.getElementById('contentType');
-  const textContentDiv = document.getElementById('textContentDiv');
-  const urlContentDiv = document.getElementById('urlContentDiv');
-  const mediaContentDiv = document.getElementById('mediaContentDiv');
+document.addEventListener('DOMContentLoaded', () => {
+        const contentTypeSelect = document.getElementById('contentType');
+        const textDiv = document.getElementById('textContentDiv');
+        const urlDiv = document.getElementById('urlContentDiv');
+        const mediaDiv = document.getElementById('mediaContentDiv');
+        // The duration is always visible, so no need to manage durationDiv display
 
-  // 2. Define the function to toggle visibility
-  function toggleContentFields() {
-    // Hide all content-specific fields initially
-    textContentDiv.style.display = 'none';
-    urlContentDiv.style.display = 'none';
-    mediaContentDiv.style.display = 'none';
-    
-    // Get the currently selected value
-    const selectedType = contentTypeSelect.value;
-    
-    // Show only the relevant field based on the selection
-    switch (selectedType) {
-      case 'text':
-        textContentDiv.style.display = 'block';
-        break;
-      case 'url':
-        urlContentDiv.style.display = 'block';
-        break;
-      case 'image':
-      case 'video':
-        mediaContentDiv.style.display = 'block';
-        break;
-    }
-  }
+        /**
+         * Hides all content input fields and shows only the relevant one.
+         */
+        function toggleFields() {
+          const selectedType = contentTypeSelect.value;
 
-  // 3. Attach the function to the 'change' event of the select box
-  contentTypeSelect.addEventListener('change', toggleContentFields);
+          // 1. Hide all content fields
+          textDiv.style.display = 'none';
+          urlDiv.style.display = 'none';
+          mediaDiv.style.display = 'none';
 
-  // Optional: Run the function once on page load to ensure the correct field is shown
-  // (In case the form is rendered with a non-default option)
-  toggleContentFields();
+          // 2. Show the relevant field. Using 'flex' to match the CSS rule for form>div.
+          switch (selectedType) {
+            case 'text':
+              textDiv.style.display = 'flex';
+              break;
+            case 'url':
+              urlDiv.style.display = 'flex';
+              break;
+            case 'image':
+            case 'video':
+              mediaDiv.style.display = 'flex';
+              break;
+            default:
+              // Keep all hidden if an unknown value is somehow selected
+              break;
+          }
+        }
+
+        // Initial run to set the correct state based on default value ('text')
+        toggleFields();
+
+        // Attach event listener to the dropdown
+        contentTypeSelect.addEventListener('change', toggleFields);
+      });

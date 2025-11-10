@@ -6,62 +6,7 @@
     <title>Digital Signage Display</title>
     <link rel="stylesheet" href="/css/display.css" />
     <style>
-      /* Basic full-screen styling */
-      body {
-        margin: 0;
-        padding: 0;
-        overflow: hidden;
-        background-color: #000000; /* Black background for signage */
-        color: white;
-        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 100vh;
-        width: 100vw;
-      }
-      .display-container {
-        display: none; /* Hidden by default, shown by JS */
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 2rem;
-        box-sizing: border-box;
-        transition: opacity 1s;
-        opacity: 0;
-      }
-      .current-sign {
-        opacity: 1;
-      }
-      /* Content specific styling */
-      .display-container h1 {
-        font-size: 5rem;
-        margin: 0;
-        line-height: 1.2;
-      }
-      .display-container p {
-        font-size: 3rem;
-        max-width: 80%;
-        margin: 0 auto;
-      }
-      .display-container img, .display-container video {
-        max-width: 90vw;
-        max-height: 90vh;
-        width: auto;
-        height: auto;
-        object-fit: contain;
-      }
-      .text-content {
-          display: flex;
-          flex-direction: column;
-          gap: 2rem;
-      }
+      
     </style>
   </head>
   <body>
@@ -72,12 +17,12 @@
         <% if (sign.type === 'text') { %>
           <div class="text-content">
               <h1><%= sign.title %></h1>
-              <p><%= sign.content %></p>
+              <p><%= sign.text_content %></p>
           </div>
         <% } else if (sign.type === 'image') { %>
-          <img src="<%= sign.media_path %>" alt="<%= sign.title %>" />
+          <img src="<%= sign.file_path %>" alt="<%= sign.title %>" />
         <% } else if (sign.type === 'video') { %>
-          <video src="<%= sign.media_path %>" autoplay muted playsinline loop></video>
+          <video src="<%= sign.file_path %>" autoplay muted playsinline loop></video>
         <% } %>
       </div>
     <% }) %>

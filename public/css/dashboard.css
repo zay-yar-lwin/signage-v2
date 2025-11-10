@@ -1,129 +1,405 @@
+:root {
+        --color-bg-dark: #1f2937;
+        /* Dark Gray background */
+        --color-card-bg: #374151;
+        /* Slightly lighter gray for card */
+        --color-text-light: #f3f4f6;
+        /* Off-white text */
+        --color-text-dim: #d1d5db;
+        /* Light gray text for labels/small */
+        --color-input-bg: #4b5563;
+        /* Input field background */
+        --color-input-border: #6b7280;
+        /* Input border */
+        --color-accent: #3b82f6;
+        /* Blue 500 */
+        --color-accent-dark: #2563eb;
+        /* Blue 600 for hover */
+        --color-danger: #ef4444; /* Red 500 */
+        --color-danger-dark: #dc2626; /* Red 600 */
+        --spacing-unit: 1rem;
+      }
+
+      /* 1. Base Layout and Typography */
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--color-bg-dark);
+        min-height: 100vh;
+        padding: 0; /* Remove base padding to control padding via main/nav */
+        display: flex;
+        flex-direction: column;
+        color: var(--color-text-light);
+      }
+
+      main {
+        flex-grow: 1;
+        padding: 2rem 1.5rem;
+        max-width: 1000px; /* Max width for content area */
+        width: 100%;
+        margin: 0 auto;
+      }
+      
+      h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        /* Extra bold */
+        margin-bottom: 1.5rem;
+        text-align: left;
+      }
+
+      /* 2. Form Container Styling */
+      .form-container {
+      	width: 100%;
+      	max-width: 32rem;
+      	/* Equivalent to max-w-lg */
+      	background-color: var(--color-card-bg);
+      	padding: 2.5rem 2rem;
+      	border-radius: 0.75rem;
+      	box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.08);
+      	border: 1px solid #4b5563;
+      }
+
+      /* 3. Input and Label Styling */
+      form>div {
+      	display: flex;
+      	flex-direction: column;
+      	margin-bottom: 1.5rem;
+      }
+
+      label {
+      	font-size: 0.875rem;
+      	/* text-sm */
+      	font-weight: 500;
+      	color: var(--color-text-dim);
+      	margin-bottom: 0.25rem;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      textarea,
+      select {
+      	padding: 0.5rem 1rem;
+      	background-color: var(--color-input-bg);
+      	border: 1px solid var(--color-input-border);
+      	border-radius: 0.5rem;
+      	color: var(--color-text-light);
+      	transition: all 150ms ease-in-out;
+      	width: 100%;
+      }
+
+      input[type="text"]::placeholder,
+      textarea::placeholder {
+      	color: #9ca3af;
+      	/* Gray 400 */
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+      	outline: none;
+      	border-color: var(--color-accent);
+      	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+      	/* Focus ring */
+      }
+
+      textarea {
+      	resize: vertical;
+      	min-height: 100px;
+      	padding-top: 0.75rem;
+      	padding-bottom: 0.75rem;
+      }
+
+      small {
+      	font-size: 0.875rem;
+      	color: #9ca3af;
+      	margin-top: 0.25rem;
+      }
+
+      /* 4. Select Dropdown Custom Arrow */
+      select {
+      	/* Hides the default arrow */
+      	-webkit-appearance: none;
+      	-moz-appearance: none;
+      	appearance: none;
+      	/* Adds a custom arrow using a background image/SVG */
+      	background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d1d5db' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      	background-repeat: no-repeat;
+      	background-position: right 0.75rem center;
+      	background-size: 1.5em;
+      }
+
+      /* 5. File Input Styling (Cross-browser compatible) */
+      input[type="file"] {
+      	color: var(--color-text-light);
+      	padding-top: 0.5rem;
+      }
+
+      /* Note: Cross-browser styling for file input buttons is inconsistent, sticking to standard for simplicity. */
+
+      /* 6. Submit Button Styling */
+      button[type="submit"] {
+      	width: 100%;
+      	padding: 0.75rem;
+      	margin-top: 1rem;
+      	background-color: var(--color-accent);
+      	color: white;
+      	font-weight: 700;
+      	border-radius: 0.5rem;
+      	border: none;
+      	cursor: pointer;
+      	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      	transition: all 200ms ease-in-out;
+      }
+
+      button[type="submit"]:hover {
+      	background-color: var(--color-accent-dark);
+      	transform: scale(1.01);
+      }
+
+      button[type="submit"]:focus {
+      	outline: none;
+      	box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.5);
+      }
+
+      /* Custom Button Styling */
+      .button {
+      	display: inline-block;
+      	padding: 0.5rem 1rem;
+      	margin-bottom: 1rem;
+      	background-color: var(--color-accent);
+      	color: white;
+      	font-weight: 600;
+      	border-radius: 0.5rem;
+      	text-decoration: none;
+      	transition: background-color 200ms ease-in-out;
+      }
+
+      .button:hover {
+      	background-color: var(--color-accent-dark);
+      }
+
+      .button-group {
+        margin-bottom: 1.5rem;
+        display: flex;
+        gap: 1rem;
+      }
+     .app-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 24px;
+        background-color: #212529;
+        color: #ffffff;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        flex-shrink: 0;
+      }
+
+      .app-nav .app-nav-group {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .app-nav .nav-link {
+        color: #ced4da;
+        text-decoration: none;
+        font-size: 1rem;
+        padding: 6px 10px; /* Added padding for better hit area */
+        border-radius: 0.375rem;
+        font-weight: 500;
+        transition: color 150ms, background-color 150ms;
+      }
+      
+      .app-nav .nav-link:hover {
+        color: #ffffff;
+        background-color: rgba(75, 85, 99, 0.5);
+      }
+
+      /* Added active class for consistency, though 'user_management' isn't explicitly active in this file */
+      .app-nav .nav-link.active {
+        color: #ffffff;
+        background-color: #374151;
+        font-weight: 600;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .app-nav .username {
+        font-weight: 500;
+        color: #ffc107;
+        font-size: 1rem;
+      }
+
+      .app-nav .group {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .app-nav .btn {
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 4px;
+        transition: background 0.2s, border-color 0.2s;
+      }
+
+      .app-nav .btn.logout {
+        color: #adb5bd;
+        border: 1px solid #adb5bd;
+      }
+      
+      .app-nav .btn.logout:hover {
+        border-color: #f8f9fa;
+        color: #f8f9fa;
+      }
+
+      /* Table Styles (shared settings for .user-table and .data-table) */
+      .user-table,
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+        border-radius: 0.5rem;
+        overflow: hidden; /* Ensures rounded corners clip content */
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      }
+
+      .user-table th,
+      .user-table td,
+      .data-table th,
+      .data-table td {
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--color-input-border);
+        text-align: left;
+        color: var(--color-text-light);
+      }
+
+      .user-table thead tr,
+      .data-table thead tr {
+        background-color: var(--color-input-bg); /* Darker header */
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .user-table tbody tr,
+      .data-table tbody tr {
+        background-color: var(--color-card-bg); /* Lighter row background */
+        transition: background-color 150ms;
+      }
+
+      .user-table tbody tr:hover,
+      .data-table tbody tr:hover {
+        background-color: #4b5563; /* Subtle hover effect */
+      }
+
+      .user-table a,
+      .data-table a {
+        color: var(--color-accent);
+        text-decoration: none;
+        transition: color 150ms;
+      }
+
+      /* Ensure anchor elements that also use the .button class inside tables
+         keep the button text color (light) instead of being overridden by
+         the more specific .data-table a selector. */
+      .user-table a.button,
+      .data-table a.button {
+        color: var(--color-text-light);
+        text-decoration: none;
+      }
+
+      .user-table a:hover,
+      .data-table a:hover {
+        color: var(--color-accent-dark);
+        text-decoration: underline;
+      }
+
+      .delete-form {
+        display: inline;
+        margin-left: 10px;
+      }
+
+      .delete-btn {
+        color: var(--color-danger);
+        background: none;
+        border: none;
+        cursor: pointer;
+        text-decoration: underline;
+        padding: 0;
+        font-size: 1rem;
+        font-family: 'Inter', sans-serif;
+        transition: color 150ms;
+      }
+
+      .delete-btn:hover {
+        color: var(--color-danger-dark);
+      }
+      /* Duplicate .data-table block removed (consolidated earlier) */
 
 
-.app-nav {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	padding: 12px 24px;
-	background-color: #212529;
-	color: #ffffff;
-	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
+      /* 7. Confirmation Modal Styles (Replaces window.confirm) */
+      .modal-overlay {
+      	position: fixed;
+      	top: 0;
+      	left: 0;
+      	width: 100%;
+      	height: 100%;
+      	background: rgba(0, 0, 0, 0.7);
+      	display: none;
+      	/* Hidden by default */
+      	align-items: center;
+      	justify-content: center;
+      	z-index: 1000;
+      	transition: opacity 0.3s;
+      }
 
-.app-nav .app-nav-group {
-	display: flex;
-	align-items: center;
-	gap: 20px;
-}
+      .modal-content {
+      	background: var(--color-card-bg);
+      	padding: 2rem;
+      	border-radius: 0.75rem;
+      	width: 90%;
+      	max-width: 400px;
+      	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      }
 
-.app-nav .home-link {
-	color: #f8f9fa;
-	text-decoration: none;
-	font-size: 1.1rem;
-	font-weight: 600;
-}
+      .modal-title {
+      	font-size: 1.25rem;
+      	font-weight: 700;
+      	margin-bottom: 1rem;
+      	color: var(--color-danger);
+      }
 
-.app-nav .nav-link {
-	color: #ced4da;
-	text-decoration: none;
-	font-size: 1rem;
-}
+      .modal-body {
+      	margin-bottom: 1.5rem;
+      	color: var(--color-text-light);
+      }
 
-.app-nav .username {
-	font-weight: 500;
-	color: #ffc107;
-	font-size: 1rem;
-}
+      .modal-actions {
+      	display: flex;
+      	justify-content: flex-end;
+      	gap: 1rem;
+      }
 
-.app-nav .btn {
-	text-decoration: none;
-	padding: 6px 12px;
-	border-radius: 4px;
-	transition: background 0.2s;
-}
+      .modal-actions button {
+      	padding: 0.5rem 1rem;
+      	border-radius: 0.5rem;
+      	font-weight: 600;
+      	cursor: pointer;
+      	border: none;
+      	transition: opacity 0.2s;
+      }
 
-.app-nav .btn.logout {
-	color: #adb5bd;
-	border: 1px solid #adb5bd;
-}
+      .modal-actions button:hover {
+      	opacity: 0.9;
+      }
 
-.app-nav .btn.login {
-	color: #20c997;
-	border: 1px solid #20c997;
-}
+      #cancelBtn {
+      	background-color: var(--color-input-bg);
+      	color: var(--color-text-light);
+      }
 
-
-/* Styles extracted from: src/views/dashboard/editUser.ejs */
-.card {
-	max-width: 600px;
-	margin: 0 auto;
-	padding: 2rem;
-	background-color: #ffffff;
-	border-radius: 8px;
-	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.card-title {
-	border-bottom: 2px solid #e5e7eb;
-	padding-bottom: 1rem;
-	margin-top: 0;
-}
-
-.back-link {
-	color: #4f46e5;
-	text-decoration: none;
-}
-
-.alert-error {
-	background-color: #fee2e2;
-	color: #b91c1c;
-	padding: 1rem;
-	border-radius: 4px;
-	margin-bottom: 1.5rem;
-	border: 1px solid #fca5a5;
-}
-
-.alert-success {
-	background-color: #d1fae5;
-	color: #065f46;
-	padding: 1rem;
-	border-radius: 4px;
-	margin-bottom: 1.5rem;
-	border: 1px solid #34d399;
-}
-
-.form {
-	display: flex;
-	flex-direction: column;
-	gap: 1.5rem;
-}
-
-.form-group label,
-.form-label {
-	display: block;
-	margin-bottom: 0.5rem;
-	font-weight: 600;
-}
-
-.form-input,
-.form-select {
-	width: 100%;
-	padding: 0.75rem;
-	border: 1px solid #d1d5db;
-	border-radius: 4px;
-	box-sizing: border-box;
-	background-color: white;
-}
-
-.btn-primary {
-	background-color: #4f46e5;
-	color: white;
-	padding: 0.75rem 1.5rem;
-	border: none;
-	border-radius: 4px;
-	cursor: pointer;
-	font-size: 1rem;
-	font-weight: 600;
-	transition: background-color 0.2s;
-}
-
+      #confirmDeleteBtn {
+      	background-color: var(--color-danger);
+      	color: white;
+      }

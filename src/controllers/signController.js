@@ -23,9 +23,26 @@ export function showCreateSign(req, res) {
 }
 
 export function handleCreateSign(req, res) {
-  const { title, type, text_content, file_path, order_index } = req.body;
   try {
-    const created = serviceCreateSign({ title, type, text_content, file_path, order_index, created_by: req.user && req.user.username });
+    const { title, type, content, url, order_index, duration } = req.body;
+    console.log('Creating sign with data:', req.body);
+    let file_path = null;
+    console.log('req.file:', req.file);
+    console.log('req.user:', req.user);
+    if (req.file) {
+      file_path = `/uploads/${req.file.filename}`;
+    }
+    // Map form 'content' (used in views) to the service/model's text_content param.
+    const text_content = content || url || null;
+    const created = serviceCreateSign({
+      title,
+      type,
+      text_content,
+      file_path,
+      order_index,
+      duration,
+      created_by: req.user && req.user.username,
+    });
     return res.redirect('/api/signs');
   } catch (err) {
     const msg = friendlyMessage(err) || 'Error creating sign. Please try again.';
@@ -39,7 +56,7 @@ export function showEditSign(req, res) {
     if (!sign) {
       return res.render('dashboard/editSign.ejs', { sign: null, user: req.user, error: 'Sign not found.' });
     }
-    return res.render('dashboard/editSign.ejs', { sign, error: null });
+    return res.render('dashboard/editSign.ejs', { sign, user: req.user, error: null });
   } catch (err) {
     console.error('Error fetching sign for edit:', err);
     return res.render('dashboard/editSign.ejs', { sign: null, user: req.user, error: 'Error loading sign.' });
@@ -48,14 +65,24 @@ export function showEditSign(req, res) {
 
 export function handleEditSign(req, res) {
   const id = req.params.id;
-  const { title, type, text_content, file_path, order_index } = req.body;
   try {
-    const updated = serviceUpdateSign(id, { title, type, text_content, file_path, order_index });
+    const { title, type, content, order_index, duration } = req.body;
+    // map incoming 'content' to the service/model text_content field
+    const text_content = typeof content !== 'undefined' ? content : undefined;
+    let file_path;
+    if (req.file) {
+      file_path = `/uploads/${req.file.filename}`;
+    } else {
+      // keep undefined -> service/model will keep existing file_path
+      file_path = undefined;
+    }
+
+    const updated = serviceUpdateSign(id, { title, type, text_content, file_path, order_index, duration });
     return res.redirect('/api/signs');
   } catch (err) {
     const sign = serviceGetSignById(id);
     const msg = friendlyMessage(err) || 'Error updating sign. Please try again.';
-    return res.render('dashboard/editSign.ejs', { sign,user: req.user, error: msg });
+    return res.render('dashboard/editSign.ejs', { sign, user: req.user, error: msg });
   }
 }
 
@@ -63,7 +90,7 @@ export function handleDeleteSign(req, res) {
   const id = req.params.id;
   try {
     serviceDeleteSign(id);
-    return res.redirect('/api/dashboard');
+    return res.redirect('/api/signs');
   } catch (err) {
     const signs = serviceListSigns();
     const msg = friendlyMessage(err) || 'Error deleting sign.';

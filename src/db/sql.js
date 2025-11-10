@@ -38,6 +38,7 @@ try {
       text_content TEXT,
       file_path TEXT,
       order_index INTEGER DEFAULT 1,
+      duration INTEGER DEFAULT 5,
       created_at TEXT DEFAULT (STRFTIME('%Y-%m-%d %H:%M:%f', 'NOW')),
       created_by TEXT,
       FOREIGN KEY (created_by) REFERENCES users(username)

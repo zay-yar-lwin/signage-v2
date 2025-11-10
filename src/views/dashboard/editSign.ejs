@@ -6,21 +6,41 @@
   <div><label>Title <input name="title" value="<%= sign.title %>" required></label></div>
   <div>
     <label>Type
-      <select name="type">
+      <select name="type" id="contentType">
         <option value="text" <%= sign.type === 'text' ? 'selected' : '' %>>Text</option>
         <option value="image" <%= sign.type === 'image' ? 'selected' : '' %>>Image</option>
         <option value="video" <%= sign.type === 'video' ? 'selected' : '' %>>Video</option>
+        <option value="url" <%= sign.type === 'url' ? 'selected' : '' %>>URL</option>
       </select>
     </label>
   </div>
-  <div><label>Text content <textarea name="content"><%= sign.content || '' %></textarea></label></div>
-  <div>
-    <% if (sign.media_path) { %>
-      <p>Current media: <img src="<%= sign.media_path %>" style="max-width:160px" /></p>
+  <div id="textContentDiv">
+    <label>Text content <textarea name="content"><%= sign.text_content || '' %></textarea></label>
+  </div>
+
+  <div id="urlContentDiv" style="display:none;">
+    <label>URL <textarea name="url"><%= sign.text_content && sign.type === 'url' ? sign.text_content : '' %></textarea></label>
+  </div>
+
+  <div id="mediaContentDiv" style="display:none;">
+    <% if (sign.file_path) { %>
+      <p>Current media: <img src="<%= sign.file_path %>" style="max-width:160px" /></p>
     <% } %>
     <label>Replace media <input type="file" name="media"></label>
   </div>
+    <div id="orderIndexDiv">
+    <label>Order Index
+      <input type="number" name="order_index" min="1" step="1" value="1" required>
+    </label>
+    <small>Enter the display order index (1 for first).</small>
+  </div>
+  <div id="durationDiv">
+    <label>Duration (seconds)
+      <input type="number" name="duration" min="5" max="3600" step="1" value="<%= sign.duration || 5 %>">
+    </label>
+    <small>Enter a value between 5 and 3600 seconds.</small>
+  </div>
   <div><button type="submit">Save</button></div>
 </form>
-
+<script src="/scripts/toggleInputFieldSign.js" ></script>
 <%- include('../partials/footer') %>

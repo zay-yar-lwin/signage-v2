@@ -11,10 +11,10 @@
 
       <!-- FAR LEFT: Home / Dashboard Link Group -->
       <div class="app-nav-group">
-        <a href="/api/signs" class="nav-link">Dashboard</a>
+        <a href="/api/signs" class="nav-link" id="dashboard-page">Dashboard</a>
 
         <% if (typeof user.access_level !== 'undefined' && user.access_level === 'admin') { %>
-          <a href="/api/users" class="nav-link">User Management</a>
+          <a href="/api/users" class="nav-link" id="user-page">User Management</a>
         <% } %>
       </div>
 

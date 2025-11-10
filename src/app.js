@@ -16,6 +16,11 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
+// Serve uploaded media stored in `contents/uploads` at the /uploads URL so
+// controllers that set file_path = `/uploads/<filename>` will be able to
+// reference the files from the browser.
+app.use('/uploads', express.static(path.join(__dirname, '..', 'contents', 'uploads')));
+
 import usersRoutes from './routes/usersRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import signsRoutes from './routes/signsRoutes.js';
@@ -28,6 +33,13 @@ app.use('/api', authRoutes);
 
 app.use('/api/users', usersRoutes);
 
+
+import displayRoutes from './routes/displayRoutes.js';
+app.use('/display', displayRoutes);
+
+app.get('/', (req, res) => {
+  res.redirect('/display');
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {

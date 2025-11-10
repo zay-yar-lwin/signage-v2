@@ -1,6 +1,6 @@
 <%- include('../partials/header', { title: 'New Sign' }) %>
-
-<h1>Create New Content</h1>
+<div class="form-container">
+<h1>Create New Sign</h1>
 <% if (error) { %><p style="color:red"><%= error %></p><% } %>
 
 <form method="post" action="/api/signs/new" enctype="multipart/form-data">
@@ -28,11 +28,23 @@
   <div id="mediaContentDiv" style="display:none;">
     <label>Media (image/video) <input type="file" name="media"></label>
   </div>
+  <div id="orderIndexDiv">
+    <label>Order Index
+      <input type="number" name="order_index" min="1" step="1" value="1" required>
+    </label>
+    <small>Enter the display order index (1 for first).</small>
+  </div>
+  <div id="durationDiv">
+    <label>Duration (seconds)
+      <input type="number" name="duration" min="5" max="3600" step="1" value="5" required>
+    </label>
+    <small>Enter a value between 5 and 3600 seconds.</small>
+  </div>
 
   <div><button type="submit">Create</button></div>
 </form>
-
-<script src="scripts/toggleInputFieldSign.js" defer></script>
+</div>
+<script src="/scripts/toggleInputFieldSign.js" ></script>
 
 
 <%- include('../partials/footer') %>

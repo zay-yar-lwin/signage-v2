@@ -1,10 +1,10 @@
 import db from '../db/sql.js';
 
-export function createSign({ title, type, text_content=null, file_path=null, created_by=null , order_index=0}) {
+export function createSign({ title, type, text_content=null, file_path=null, created_by=null , order_index=0, duration=5}) {
 
   
-  const stmt = db.prepare('INSERT INTO signs (title, type, text_content, file_path, created_by, order_index) VALUES (?, ?, ?, ?,?,?)');
-  const info = stmt.run(title, type, text_content, file_path, created_by, order_index);
+  const stmt = db.prepare('INSERT INTO signs (title, type, text_content, file_path, created_by, order_index, duration) VALUES (?, ?, ?, ?,?,?, ?)');
+  const info = stmt.run(title, type, text_content, file_path, created_by, order_index, duration);
   return info.lastInsertRowid;
 }
 
@@ -18,21 +18,23 @@ export function getSignById(id) {
   return stmt.get(id);
 }
 
-export function updateSign(id, { title, type, text_content=null, file_path=null, order_index=0  }) {
+export function updateSign(id, { title, type, text_content=undefined, file_path=undefined, order_index=undefined, duration=undefined }) {
 
   const sign = db.prepare('SELECT * FROM signs WHERE id = ?').get(id);
   if (!sign) {
     throw new Error('Sign not found');
   }
 
-  const updatedTitle = title || sign.title;
-  const updatedType = type || sign.type;
-  const updatedTextContent = text_content !== null ? text_content : sign.text_content;
-  const updatedFilePath = file_path !== null ? file_path : sign.file_path;
-  const updatedOrderIndex = order_index !== 0 ? order_index : sign.order_index;
+  // Treat `undefined` as "leave unchanged". Allow `null` to explicitly clear a field.
+  const updatedTitle = typeof title === 'undefined' ? sign.title : title;
+  const updatedType = typeof type === 'undefined' ? sign.type : type;
+  const updatedTextContent = typeof text_content === 'undefined' ? sign.text_content : text_content;
+  const updatedFilePath = typeof file_path === 'undefined' ? sign.file_path : file_path;
+  const updatedOrderIndex = typeof order_index === 'undefined' ? sign.order_index : order_index;
+  const updatedDuration = typeof duration === 'undefined' ? sign.duration : duration;
 
-  const stmt = db.prepare('UPDATE signs SET title = ?, type = ?, text_content = ?, file_path = ?, order_index= ? WHERE id = ?');
-  const info = stmt.run(title, type, text_content, file_path, order_index, id);
+  const stmt = db.prepare('UPDATE signs SET title = ?, type = ?, text_content = ?, file_path = ?, order_index= ?, duration= ? WHERE id = ?');
+  const info = stmt.run(updatedTitle, updatedType, updatedTextContent, updatedFilePath, updatedOrderIndex, updatedDuration, id);
   return info.changes;
 }
 

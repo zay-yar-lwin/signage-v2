@@ -9,6 +9,9 @@ import {
   handleEditSign,
   handleDeleteSign 
 } from '../controllers/signController.js';
+import { uploadSingle } from '../middleware/upload.js';
+
+
 
 const router = express.Router();
 
@@ -24,13 +27,13 @@ router.use(isEditorOrAdmin);
 router.get('/new', showCreateSign);
 
 // Create user
-router.post('/new', handleCreateSign);
+router.post('/new', uploadSingle, handleCreateSign);
 
 // show Edit User form
 router.get('/edit/:id', showEditSign);
 
 // Edit user
-router.post('/edit/:id', handleEditSign);
+router.post('/edit/:id', uploadSingle, handleEditSign);
 
 // Delete user
 router.post('/delete/:id', handleDeleteSign);
